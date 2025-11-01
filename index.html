@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Shasha & Shady — Thank You</title>
+<meta name="description" content="A cinematic + chaotic thankful site from Shady to Shasha — multi-tech single file." />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Playfair+Display:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07020a; --panel:rgba(255,255,255,0.03);
+    --gold:#ffd166; --pink:#ff6b81; --mint:#7ee3bd; --muted:#cfc9d8;
+    --glass: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Roboto;color:#fff;background:radial-gradient(800px 400px at 10% 10%, rgba(255,107,129,0.03), transparent), linear-gradient(180deg,var(--bg),#12021a);-webkit-font-smoothing:antialiased;}
+  .app{max-width:1100px;margin:20px auto;padding:18px;position:relative;z-index:2}
+  header{display:flex;gap:14px;align-items:center}
+  .logo{width:88px;height:88px;border-radius:16px;background:linear-gradient(135deg,var(--gold),var(--pink));display:grid;place-items:center;color:#120212;font-weight:900;font-size:36px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+  h1.title{font-family:'Playfair Display',serif;color:var(--gold);margin:0;font-size:26px;letter-spacing:0.6px}
+  .meta{color:var(--muted);font-size:13px;margin-top:6px}
+  main{margin-top:18px;display:grid;gap:16px}
+  .scene{border-radius:14px;padding:18px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);box-shadow:0 20px 60px rgba(0,0,0,0.5);overflow:hidden}
+  .scene .lead{color:#e9e6ef;line-height:1.6}
+  .center{display:grid;place-items:center;text-align:center}
+  .btn{padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--gold),var(--pink));color:#120212;font-weight:800;border:none;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,0.45)}
+  .muted{color:var(--muted)}
+  .chat{display:flex;flex-direction:column;gap:8px;max-width:820px;margin:10px auto}
+  .bubble{padding:10px 12px;border-radius:12px;max-width:76%;font-size:15px}
+  .you{background:rgba(255,255,255,0.03);align-self:flex-start}
+  .me{background:linear-gradient(90deg, rgba(126,227,189,0.06), rgba(255,107,129,0.04));color:#fff;align-self:flex-end}
+  .journal{font-family:'Patrick Hand',cursive;padding:12px;border-radius:10px;border:1px dashed rgba(255,255,255,0.03);max-width:720px;margin:12px auto;background:rgba(255,255,255,0.01)}
+  /* final area */
+  .choices{display:flex;gap:12px;justify-content:center;margin-top:12px}
+  .choice{padding:12px 18px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);cursor:pointer;font-weight:900}
+  .choice.dodger{position:relative;touch-action:none;transition:transform 120ms ease}
+  .result{font-weight:900;margin-top:12px;color:#ffe7b6;opacity:0}
+  /* effects layer */
+  #effects{position:fixed;inset:0;pointer-events:none;z-index:60}
+  .em{position:absolute;font-size:28px;will-change:transform,opacity}
+  .ro{position:absolute;font-weight:900;will-change:transform,opacity;text-shadow:0 12px 30px rgba(0,0,0,0.6)}
+  /* shader canvas overlay */
+  #shader{position:fixed;inset:0;z-index:0;pointer-events:none}
+  /* small animations */
+  .fade{opacity:0;transform:translateY(8px);transition:all 600ms cubic-bezier(.2,.9,.3,1)}
+  .fade.show{opacity:1;transform:none}
+  @media (max-width:720px){ .logo{width:64px;height:64px;font-size:28px} h1.title{font-size:20px} .scene{padding:12px} }
+</style>
+</head>
+<body>
+
+<!-- WebGL Shader Canvas for cinematic background (GLSL fragment) -->
+<canvas id="shader"></canvas>
+
+<!-- Effects layer for emojis / roast text / confetti -->
+<div id="effects"></div>
+
+<div class="app" role="main">
+
+  <header>
+    <div class="logo">S</div>
+    <div>
+      <h1 class="title">Shasha & Shady — 6 months of dosti</h1>
+      <div class="meta">May 28 • Ghaziabad ⇄ Siliguri • Singing, Volleyball & Support</div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SVG Animated Title (typewriter-like reveal using SVG + CSS) -->
+    <section class="scene center fade" id="intro">
+      <svg width="100%" viewBox="0 0 900 120" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#ff6b81"/>
+          </linearGradient>
+        </defs>
+        <text id="svgText" x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Playfair Display, serif" font-size="34" fill="url(#g)">
+          Shasha & Shady — Thank you
+        </text>
+      </svg>
+      <p class="lead muted" style="max-width:760px">May 28 — jab mujhe JEE ke baad sab kuch bekaar laga, tu mic pe "Choo Loo" ga rahi thi. Tumhari awaaz ne seedha dil chhoo liya. Yeh chhota sa page sirf ek shukriya hai — tumhari dosti ke liye.</p>
+      <div style="margin-top:12px"><button class="btn" id="toMic">Start</button></div>
+    </section>
+
+    <!-- Mic Up / Chat Simulator (HTML + JSON-driven messages) -->
+    <section class="scene fade" id="micUp" aria-live="polite">
+      <h2 style="color:var(--gold)">Mic Up — jab hum mile</h2>
+      <div id="chat" class="chat" aria-hidden="false"></div>
+      <div class="nav center" style="margin-top:12px">
+        <button class="btn" id="toSnap">Next</button>
+      </div>
+    </section>
+
+    <!-- Snap / Insta -->
+    <section class="scene fade" id="snap">
+      <h2 style="color:var(--gold)">Snap & Insta</h2>
+      <p class="lead muted">Tu boli \"snap de\" — main naye accounts bana ke dediya sirf tumhare liye. Raat ke memes, gaane aur random rants — sab hum share karte hain.</p>
+      <div class="center" style="margin-top:12px">
+        <button class="btn" id="mockDMBtn">Open mock DM</button>
+      </div>
+      <div class="nav center" style="margin-top:12px">
+        <button class="btn" id="toDistance">Next</button>
+      </div>
+    </section>
+
+    <!-- Distance -->
+    <section class="scene fade" id="distance">
+      <h2 style="color:var(--gold)">Long distance — but real</h2>
+      <p class="lead muted">Tu Siliguri, main Ghaziabad. Kilometers ka fark tha par humare beech ka connection kabhi kam nahi hua. Snap, Insta, late-night calls — sabne hume paas rakha.</p>
+      <div class="nav center" style="margin-top:12px">
+        <button class="btn" id="toVolley">Next</button>
+      </div>
+    </section>
+
+    <!-- Volleyball (Canvas 2D mini-scene for dynamic feel) -->
+    <section class="scene fade" id="volley">
+      <h2 style="color:var(--gold)">Volleyball, songs & faith</h2>
+      <p class="lead muted">Tu court pe bhi strong ho, aur jo faith wali baatein tum share karti ho — woh mujhe bhi sikhati hain. (Tu Christian ho, main Hindu — phir bhi humari dosti.)</p>
+      <canvas id="volley" style="width:100%;height:160px;margin-top:10px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.01), transparent)"></canvas>
+      <div class="nav center" style="margin-top:12px">
+        <button class="btn" id="toAlone">Next</button>
+      </div>
+    </section>
+
+    <!-- When everyone left -->
+    <section class="scene fade" id="alone">
+      <h2 style="color:var(--gold)">Jab duniya ne turn kiya</h2>
+      <p class="lead muted">Jab sab tumse door hue, main tera saath tha. Jab sab mujhse door hue, tum waha thi bina judge kiye. Humne ek dusre ko woh diya jo sabse important hai: acceptance aur time.</p>
+      <div class="nav center" style="margin-top:12px">
+        <button class="btn" id="toChaos">Next</button>
+      </div>
+    </section>
+
+    <!-- Chaos / Roasts (spawns many roast words and emotes - JS) -->
+    <section class="scene fade" id="chaos">
+      <h2 style="color:var(--gold)">The Bakchodi — Nicknames</h2>
+      <p class="lead muted">Tu mujhe bolti ho "gandu", "mc", "aalu", "noobinipizzani" — aur main tujhe "shapripizzanni" bolta hoon. Yeh sab inside jokes hain, but they mean comfort and home.</p>
+      <div class="nav center" style="margin-top:12px">
+        <button class="btn" id="popRoasts">Pop the roasts</button>
+        <button class="btn" id="smallBurstRoasts">Small burst</button>
+      </div>
+      <div class="nav center" style="margin-top:12px">
+        <button class="btn" id="toMeaning">Next</button>
+      </div>
+    </section>
+
+    <!-- Meaning (journal-styled) -->
+    <section class="scene fade" id="meaning">
+      <h2 style="color:var(--gold)">What you mean to me</h2>
+      <div class="journal">
+        <div style="font-weight:800">note — 6 months</div>
+        <p style="margin-top:10px">tu frank ho. tu sach bolti ho. jab main down hota hoon, tum waha hoti ho bina drama ke. tu meri peace ho aur bakchodi ka perfect mix. Bas itna hi bolna tha — thank you.</p>
+        <div style="font-size:13px;opacity:.9;margin-top:8px">— shashank (shady)</div>
+      </div>
+      <div class="nav center" style="margin-top:12px">
+        <button class="btn" id="toThank">Next</button>
+      </div>
+    </section>
+
+    <!-- Thank You -->
+    <section class="scene fade" id="thank">
+      <h2 style="color:var(--gold)">Thank you</h2>
+      <p class="lead muted">Shasha — tune ek depressed Shady ko wapas hansaya. Tune support kiya, roast kiya, aur uss value ko diya jo kisi ne nahi diya. Bas itna hi: thank you, meri bestest dost.</p>
+      <div class="nav center" style="margin-top:12px">
+        <button class="btn" id="toFinal">Final</button>
+      </div>
+    </section>
+
+    <!-- Final: funny yes/no with dodging behaviour -->
+    <section class="scene fade center" id="final">
+      <h2 style="color:var(--gold)">Finale — ek seedha sawaal</h2>
+      <p class="muted">Will you block Shady or leave him?</p>
+      <div class="choices" style="margin-top:12px">
+        <div class="choice dodger" id="yes">Yes</div>
+        <div class="choice" id="no">No</div>
+      </div>
+      <div class="result" id="finalMsg"></div>
+      <div style="margin-top:12px" class="muted">(Try to click YES 😂)</div>
+    </section>
+
+  </main>
+
+  <footer style="text-align:center;margin-top:16px;opacity:.8" class="muted">Made with chaotic ♥ by Shady — copy, share, and make her laugh.</footer>
+
+</div>
+
+<!-- Web Component: friend-badge (vanilla JS) -->
+<script>
+  class FriendBadge extends HTMLElement {
+    constructor(){
+      super();
+      const shadow = this.attachShadow({mode:'open'});
+      const name = this.getAttribute('name') || 'Friend';
+      const from = this.getAttribute('from') || 'You';
+      shadow.innerHTML = `
+        <style>
+          .badge{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg, rgba(255,209,102,0.06), rgba(255,107,129,0.06));border:1px solid rgba(255,255,255,0.03);color:#100;box-shadow:0 10px 30px rgba(0,0,0,0.25)}
+          .icon{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,#ffd166,#ff6b81);display:grid;place-items:center}
+          .meta{font-size:12px;color:#222}
+        </style>
+        <div class="badge"><div class="icon">👋</div><div><div style="font-weight:800">${name}</div><div class="meta">from ${from}</div></div></div>
+      `;
+    }
+  }
+  customElements.define('friend-badge', FriendBadge);
+</script>
+
+<!-- JSON data block (messages) -->
+<script type="application/json" id="messages-data">
+[
+  {"who":"you","text":"tu: \"gana sunega?\""},
+  {"who":"me","text":"shady: \"kaun ye nightingale?\""},
+  {"who":"you","text":"shasha: \"choo loo... sun le\""},
+  {"who":"me","text":"shady: \"bas, tera fan ho gaya\""}
+]
+</script>
+
+<!-- Main JS (interactivity, canvas, shader) -->
+<script>
+/* ---------- UTIL: reveal fade on scroll ---------- */
+function revealAll(){
+  document.querySelectorAll('.fade').forEach((el,i)=>{
+    const r = el.getBoundingClientRect();
+    if(r.top < window.innerHeight - 80) el.classList.add('show');
+  });
+}
+window.addEventListener('scroll', revealAll);
+setTimeout(revealAll, 300);
+
+/* ---------- SVG subtle animation (title) ---------- */
+(function(){
+  const t = document.getElementById('svgText');
+  if(!t) return;
+  t.style.opacity = 0;
+  setTimeout(()=>{ t.style.transition='opacity 800ms ease, transform 800ms ease'; t.style.opacity = 1; t.style.transform = 'translateY(0)'; }, 300);
+})();
+
+/* ---------- Chat: render messages from JSON ---------- */
+(function(){
+  const data = JSON.parse(document.getElementById('messages-data').textContent);
+  const chat = document.getElementById('chat');
+  let i=0;
+  function showNext(){
+    if(i >= data.length) return;
+    const m = data[i++];
+    const el = document.createElement('div');
+    el.className = 'bubble ' + (m.who==='me' ? 'me' : 'you');
+    el.textContent = m.text;
+    chat.appendChild(el);
+    el.scrollIntoView({behavior:'smooth', block:'center'});
+    // small spawn emoji effect
+    spawnEmote(i%2? '💫' : '😂');
+    setTimeout(showNext, 700);
+  }
+  // start on pressing Start button
+  document.getElementById('toMic').addEventListener('click', ()=>{
+    document.getElementById('intro').scrollIntoView({behavior:'smooth', block:'start'});
+    setTimeout(()=>{ showNext(); }, 600);
+  });
+  document.getElementById('toSnap').addEventListener('click', ()=> document.getElementById('snap').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('toDistance').addEventListener('click', ()=> document.getElementById('distance').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('toVolley').addEventListener('click', ()=> document.getElementById('volley').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('toAlone').addEventListener('click', ()=> document.getElementById('alone').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('toChaos').addEventListener('click', ()=> document.getElementById('chaos').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('toMeaning').addEventListener('click', ()=> document.getElementById('meaning').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('toThank').addEventListener('click', ()=> document.getElementById('thank').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('toFinal').addEventListener('click', ()=> document.getElementById('final').scrollIntoView({behavior:'smooth'}));
+})();
+
+/* ---------- spawn emoji/emote helper ---------- */
+function spawnEmote(emoji='😂'){
+  const e = document.createElement('div');
+  e.className = 'em';
+  e.innerText = emoji;
+  const x = 8 + Math.random()*84;
+  e.style.left = x + '%';
+  e.style.top = (70 + Math.random()*20) + '%';
+  e.style.fontSize = (18 + Math.random()*36) + 'px';
+  document.getElementById('effects').appendChild(e);
+  const dur = 1400 + Math.random()*1600;
+  e.animate([{transform:'translateY(0) scale(1)', opacity:1},{transform:'translateY(-120vh) scale(0.8)', opacity:0}], { duration: dur, easing: 'cubic-bezier(.2,.9,.3,1)' }).onfinish = ()=> e.remove();
+}
+
+/* ---------- roast word spawn ---------- */
+const roastWords = ['noobinipizzani','shapripizzanni','aalu','gandu','mc','noobinipizzani 🍕','shapripizzanni 🤪'];
+function spawnRoast(){
+  const r = document.createElement('div');
+  r.className = 'ro';
+  r.innerText = roastWords[Math.floor(Math.random()*roastWords.length)];
+  r.style.left = (5 + Math.random()*80) + '%';
+  r.style.top = (10 + Math.random()*60) + '%';
+  r.style.fontSize = (14 + Math.random()*44) + 'px';
+  r.style.color = Math.random()>0.5 ? '#ffd166' : '#ff6b81';
+  document.getElementById('effects').appendChild(r);
+  const dur = 1200 + Math.random()*2200;
+  r.animate([{transform:'translateY(0) rotate(0deg)', opacity:1},{transform:'translateY(-80vh) rotate(720deg)', opacity:0}], { duration: dur, easing: 'cubic-bezier(.2,.9,.3,1)' }).onfinish = ()=> r.remove();
+}
+
+/* events for chaos buttons */
+document.getElementById('popRoasts').addEventListener('click', ()=>{
+  for(let i=0;i<36;i++){ setTimeout(spawnRoast, i*60); }
+  for(let i=0;i<14;i++){ setTimeout(()=> spawnEmote(['😂','🤣','😝'][Math.floor(Math.random()*3)]), i*80); }
+});
+document.getElementById('smallBurstRoasts').addEventListener('click', ()=> { for(let i=0;i<12;i++) setTimeout(spawnRoast, i*40); });
+
+/* mock DM */
+document.getElementById('mockDMBtn').addEventListener('click', ()=>{
+  const box = document.createElement('div');
+  box.style.position='fixed'; box.style.right='14px'; box.style.bottom='14px'; box.style.background='linear-gradient(90deg,#111,#1b1721)'; box.style.padding='10px 12px'; box.style.borderRadius='12px'; box.style.boxShadow='0 12px 40px rgba(0,0,0,0.6)'; box.innerText='shady: made new insta for you :)';
+  document.body.appendChild(box);
+  spawnEmote('💖');
+  setTimeout(()=> box.remove(), 2600);
+});
+
+/* ---------- volley canvas mini physics ---------- */
+(function(){
+  const c = document.getElementById('volley');
+  if(!c) return;
+  const ctx = c.getContext('2d');
+  function resize(){ c.width = c.clientWidth; c.height = c.clientHeight; }
+  resize(); window.addEventListener('resize', resize);
+  let ball = { x: c.width*0.2, y: c.height*0.5, r:14, vx:5, vy:-6 };
+  function tick(){
+    ctx.clearRect(0,0,c.width,c.height);
+    // background subtle
+    const g = ctx.createLinearGradient(0,0,c.width,0); g.addColorStop(0,'rgba(255,107,129,0.02)'); g.addColorStop(1,'rgba(126,227,189,0.02)');
+    ctx.fillStyle = g; ctx.fillRect(0,0,c.width,c.height);
+    // net
+    ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(c.width/2-2,0,4,c.height);
+    // ball
+    ctx.beginPath(); ctx.fillStyle='#ffd166'; ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI*2); ctx.fill();
+    ball.x += ball.vx; ball.y += ball.vy; ball.vy += 0.32;
+    if(ball.y + ball.r > c.height){ ball.y = c.height - ball.r; ball.vy *= -0.72; ball.vx *= 0.98; }
+    if(ball.x + ball.r > c.width || ball.x - ball.r < 0) ball.vx *= -1;
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* ---------- Final Dodging Button ---------- */
+(function(){
+  const yes = document.getElementById('yes');
+  const no = document.getElementById('no');
+  const finalMsg = document.getElementById('finalMsg');
+  let tries = 0, dancing=false;
+
+  function randMove(el){
+    const p = el.parentElement.getBoundingClientRect();
+    const maxX = Math.max(0, p.width - el.offsetWidth - 6);
+    const maxY = Math.max(0, p.height - el.offsetHeight - 6);
+    const x = Math.random()*maxX - maxX/2;
+    const y = Math.random()*maxY - maxY/2;
+    el.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  yes.addEventListener('mouseenter', ()=>{
+    tries++;
+    if(tries < 9){
+      randMove(yes);
+      spawnEmote('🤣');
+    } else if(!dancing){
+      dancing = true;
+      finalMsg.style.opacity = 1;
+      finalMsg.innerText = "😂 shaprii! bff h tu meri, block nahi kar sakti 😭💖";
+      confetti(44);
+      danceYes();
+    }
+  });
+
+  yes.addEventListener('click', ()=>{
+    finalMsg.style.opacity = 1;
+    finalMsg.innerText = "😂 shaprii! bff h tu meri, block nahi kar sakti 😭💖";
+    confetti(44);
+  });
+
+  no.addEventListener('click', ()=>{
+    finalMsg.style.opacity = 1;
+    finalMsg.innerText = "🥹 main bhi kabhi nahi chhodne wala tujhe, bestie!";
+    confetti(60);
+  });
+
+  function danceYes(){
+    let t=0;
+    const id = setInterval(()=>{
+      randMove(yes);
+      spawnEmote(['😂','🤣','😝'][Math.floor(Math.random()*3)]);
+      t++; if(t>20) clearInterval(id);
+    }, 100);
+  }
+
+  function confetti(n=40){
+    for(let i=0;i<n;i++){
+      setTimeout(()=> {
+        const e = document.createElement('div'); e.className='em'; e.style.left = (30+Math.random()*40)+'%'; e.style.top = (80+Math.random()*10)+'%'; e.style.fontSize = (14+Math.random()*34)+'px';
+        e.innerText = ['💖','✨','🌸','😂','💫','🎉'][Math.floor(Math.random()*6)];
+        document.getElementById('effects').appendChild(e);
+        e.animate([{transform:'translateY(0) rotate(0deg)', opacity:1},{transform:'translateY(-160vh) rotate(720deg)', opacity:0}], {duration:2200+Math.random()*1600, easing:'cubic-bezier(.2,.9,.3,1)'}).onfinish = ()=> e.remove();
+      }, i*12);
+    }
+  }
+
+})();
+
+/* ---------- Simple WebGL fragment shader for cinematic background ---------- */
+(function(){
+  const canvas = document.getElementById('shader');
+  if(!canvas) return;
+  const gl = canvas.getContext('webgl');
+  if(!gl) return; // fallback silently if no webgl
+  function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight); }
+  resize(); window.addEventListener('resize', resize);
+
+  // simple vertex
+  const vs = `
+    attribute vec2 position;
+    void main(){ gl_Position = vec4(position, 0.0, 1.0); }
+  `;
+  // fragment: subtle moving gradient + noise-like color (cinematic)
+  const fs = `
+    precision highp float;
+    uniform vec2 u_res;
+    uniform float u_time;
+    // 2D random
+    float random (in vec2 st) { return fract(sin(dot(st.xy,vec2(12.9898,78.233)))*43758.5453123); }
+    void main(){
+      vec2 uv = gl_FragCoord.xy / u_res;
+      vec2 p = uv - 0.5;
+      float len = length(p);
+      float t = u_time * 0.12;
+      float r = 0.5 + 0.5 * sin(6.0*len - t*2.0);
+      vec3 col = mix(vec3(0.03,0.01,0.05), vec3(0.12,0.03,0.08), r);
+      // subtle gold glow
+      float glow = exp(-pow(len*3.0,2.0));
+      col += vec3(1.0,0.8,0.4) * glow * 0.06;
+      // moving grain
+      float grain = random(gl_FragCoord.xy * (0.01 + 0.05*sin(u_time*0.3)));
+      col += grain * 0.005;
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `;
+  function compile(src, type){
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; }
+    return s;
+  }
+  const s1 = compile(vs, gl.VERTEX_SHADER), s2 = compile(fs, gl.FRAGMENT_SHADER);
+  const prog = gl.createProgram(); gl.attachShader(prog, s1); gl.attachShader(prog, s2); gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const posLoc = gl.getAttribLocation(prog, 'position');
+  const resLoc = gl.getUniformLocation(prog, 'u_res');
+  const timeLoc = gl.getUniformLocation(prog, 'u_time');
+  const buffer = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(posLoc); gl.vertexAttribPointer(posLoc,2,gl.FLOAT,false,0,0);
+
+  let start = performance.now();
+  function render(){
+    gl.uniform2f(resLoc, canvas.width, canvas.height);
+    gl.uniform1f(timeLoc, (performance.now()-start)/1000);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render();
+})();
+
+/* ---------- Extra: keyboard nav (left/right) ---------- */
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'ArrowRight'){ const next = document.querySelector('.fade.show') && document.querySelectorAll('.fade.show'); /* noop safe placeholder */ }
+});
+
+/* ---------- ensure first scenes show nicely ---------- */
+setTimeout(()=>{ document.querySelectorAll('.fade').forEach((el,i)=> setTimeout(()=> el.classList.add('show'), i*220)); }, 350);
+</script>
+
+</body>
+</html>
